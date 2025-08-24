@@ -1,0 +1,35 @@
+<!-- objectRecognition.wxml -->
+<view class="container">
+  <view class="title">物体识别</view>
+  <view class="subtitle">拍摄或选择图片，识别其中的物体</view>
+  
+  <!-- 图片显示区域 -->
+  <view class="image-container">
+    <image class="preview-image" src="{{tempFilePath}}" wx:if="{{tempFilePath}}" mode="aspectFit"></image>
+    <view class="no-image-tip" wx:else>
+      <text>暂无图片</text>
+    </view>
+  </view>
+  
+  <!-- 操作按钮区域 -->
+  <view class="button-group">
+    <button class="primary-btn" bindtap="takePhoto" type="primary" disabled="{{isRecognizing}}">拍摄照片</button>
+    <button class="primary-btn" bindtap="chooseImage" type="primary" disabled="{{isRecognizing}}">从相册选择</button>
+    <button class="primary-btn" bindtap="recognizeObject" type="primary" disabled="{{!tempFilePath || isRecognizing}}">开始识别</button>
+    <button class="default-btn" bindtap="clearImage" disabled="{{isRecognizing}}">清除</button>
+  </view>
+  
+  <!-- 识别结果区域 -->
+  <view class="result-container">
+    <view class="result-title">识别结果：</view>
+    <view class="result-content">{{recognitionResult || '请点击"开始识别"按钮进行识别'}}</view>
+  </view>
+  
+  <!-- 加载提示 -->
+  <view class="loading-mask" wx:if="{{isRecognizing}}">
+    <view class="loading-content">
+      <image class="loading-icon" src="/images/loading.gif"></image>
+      <text class="loading-text">正在识别中...</text>
+    </view>
+  </view>
+</view>

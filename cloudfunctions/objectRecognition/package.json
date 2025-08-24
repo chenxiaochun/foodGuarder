@@ -1,0 +1,11 @@
+{
+  "name": "objectRecognition",
+  "version": "1.0.0",
+  "description": "微信小程序云函数 - 物体识别",
+  "main": "index.js",
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.0.0"
+  }
+}
